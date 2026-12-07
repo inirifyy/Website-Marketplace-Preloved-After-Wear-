@@ -20,6 +20,8 @@ class ProductController extends Controller
         'Layak pakai'  => 'Layak Pakai',
     ];
 
+    public const PER_PAGE = 2;
+
     /** Katalog: /products?q=kemeja&category=atasan&condition=Baik&min=50000&max=250000 */
     public function index(Request $request): View
     {
@@ -29,6 +31,7 @@ class ProductController extends Controller
         $location  = trim((string) $request->query('location', ''));
         $min       = $request->query('min');
         $max       = $request->query('max');
+        $sort      = trim((string) $request->query('sort', 'terbaru'));
 
         $like = fn (string $value) => '%' . addcslashes($value, '%_\\') . '%';
 
@@ -42,8 +45,12 @@ class ProductController extends Controller
             ->when($location !== '', fn ($q) => $q->where('location', 'like', $like($location)))
             ->when(is_numeric($min), fn ($q) => $q->where('price', '>=', (float) $min))
             ->when(is_numeric($max), fn ($q) => $q->where('price', '<=', (float) $max))
-            ->latest()
-            ->paginate(12)
+            ->when(
+                $sort === 'termurah',
+                fn ($q) => $q->orderBy('price', 'asc'),
+                fn ($q) => $sort === 'termahal' ? $q->orderBy('price', 'desc') : $q->latest()
+            )
+            ->paginate(self::PER_PAGE)
             ->withQueryString();
 
         // Kategori aktif + jumlah produk yang sudah disetujui di tiap kategori ($counts dipakai view).

@@ -1,4 +1,4 @@
-daftar barang milik penjual dan status ready/habis.{{--
+{{--
     Produk milik penjual. Variabel dari Seller\MyProductController@index:
       $products : paginator Product (relasi category, media)
     Penjual hanya bisa mengubah status ready <-> sold_out (route seller.products.status).
@@ -13,7 +13,7 @@ daftar barang milik penjual dan status ready/habis.{{--
 
 @section('content')
 @php
-    $approvalLabels = ['pending' => 'Menunggu', 'approved' => 'Disetujui', 'rejected' => 'Ditolak'];
+    $approvalLabels = \App\Models\Product::APPROVAL_STATUSES;
 @endphp
 <div class="aw-container aw-panel">
     <header class="aw-panel__head">
@@ -57,7 +57,7 @@ daftar barang milik penjual dan status ready/habis.{{--
                                 @endif
                             </td>
                             <td>
-                                @if ($product->approval_status === 'approved')
+                                @if ($product->approval_status === \App\Models\Product::APPROVAL_APPROVED)
                                     <a href="{{ route('products.show', $product) }}"><strong>{{ $product->name }}</strong></a>
                                 @else
                                     <strong>{{ $product->name }}</strong>
@@ -77,8 +77,9 @@ daftar barang milik penjual dan status ready/habis.{{--
                                     @method('PATCH')
                                     <label class="sr-only" for="status-{{ $product->id }}">Status {{ $product->name }}</label>
                                     <select class="aw-input" id="status-{{ $product->id }}" name="status" style="width:auto;">
-                                        <option value="ready" @selected($product->status === 'ready')>Tersedia</option>
-                                        <option value="sold_out" @selected($product->status === 'sold_out')>Habis</option>
+                                        @foreach (\App\Models\Product::STATUSES as $value => $label)
+                                            <option value="{{ $value }}" @selected($product->status === $value)>{{ $label }}</option>
+                                        @endforeach
                                     </select>
                                     <button class="aw-btn aw-btn--small" type="submit">Simpan</button>
                                 </form>

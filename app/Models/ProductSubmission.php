@@ -8,6 +8,16 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ProductSubmission extends Model
 {
+    public const STATUS_PENDING  = 'pending';
+    public const STATUS_APPROVED = 'approved';
+    public const STATUS_REJECTED = 'rejected';
+
+    public const STATUSES = [
+        self::STATUS_PENDING  => 'Menunggu',
+        self::STATUS_APPROVED => 'Disetujui',
+        self::STATUS_REJECTED => 'Ditolak',
+    ];
+
     protected $fillable = [
         'seller_id', 'category_id', 'name', 'description', 'price',
         'item_condition', 'material', 'usage_duration', 'flaws', 'location',

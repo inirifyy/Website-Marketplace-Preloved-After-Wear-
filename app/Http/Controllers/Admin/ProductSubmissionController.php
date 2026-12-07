@@ -16,13 +16,11 @@ use Illuminate\View\View;
  */
 class ProductSubmissionController extends Controller
 {
-    private const STATUSES = ['pending', 'approved', 'rejected'];
-
     public function index(Request $request): View
     {
-        $status = $request->query('status', 'pending');
-        if (! in_array($status, self::STATUSES, true)) {
-            $status = 'pending';
+        $status = $request->query('status', ProductSubmission::STATUS_PENDING);
+        if (! array_key_exists($status, ProductSubmission::STATUSES)) {
+            $status = ProductSubmission::STATUS_PENDING;
         }
 
         $submissions = ProductSubmission::with(['seller', 'category', 'media'])
@@ -43,7 +41,7 @@ class ProductSubmissionController extends Controller
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            abort_unless($submission->submission_status === 'pending', 409, 'Pengajuan ini sudah diproses.');
+            abort_unless($submission->submission_status === ProductSubmission::STATUS_PENDING, 409, 'Pengajuan ini sudah diproses.');
 
             $product = Product::create([
                 'seller_id'       => $submission->seller_id,
@@ -57,8 +55,8 @@ class ProductSubmissionController extends Controller
                 'usage_duration'  => $submission->usage_duration,
                 'flaws'           => $submission->flaws,
                 'location'        => $submission->location,
-                'status'          => 'ready',
-                'approval_status' => 'approved',
+                'status'          => Product::STATUS_READY,
+                'approval_status' => Product::APPROVAL_APPROVED,
             ]);
 
             // Salin referensi foto/video ke produk (file fisik tidak digandakan).
@@ -70,7 +68,7 @@ class ProductSubmissionController extends Controller
             }
 
             $submission->update([
-                'submission_status' => 'approved',
+                'submission_status' => ProductSubmission::STATUS_APPROVED,
                 'admin_note'        => null,
             ]);
         });
@@ -80,7 +78,7 @@ class ProductSubmissionController extends Controller
 
     public function reject(Request $request, ProductSubmission $submission): RedirectResponse
     {
-        abort_unless($submission->submission_status === 'pending', 409, 'Pengajuan ini sudah diproses.');
+        abort_unless($submission->submission_status === ProductSubmission::STATUS_PENDING, 409, 'Pengajuan ini sudah diproses.');
 
         $data = $request->validate([
             'admin_note' => ['required', 'string', 'max:1000'],
@@ -89,7 +87,7 @@ class ProductSubmissionController extends Controller
         ]);
 
         $submission->update([
-            'submission_status' => 'rejected',
+            'submission_status' => ProductSubmission::STATUS_REJECTED,
             'admin_note'        => $data['admin_note'],
         ]);
 

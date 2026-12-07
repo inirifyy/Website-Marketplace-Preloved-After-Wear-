@@ -53,7 +53,7 @@ class ProductSubmissionController extends Controller
                 $submission = ProductSubmission::create(
                     Arr::except($data, ['photos', 'video']) + [
                         'seller_id'         => $request->user()->id,
-                        'submission_status' => 'pending',
+                        'submission_status' => ProductSubmission::STATUS_PENDING,
                     ]
                 );
 

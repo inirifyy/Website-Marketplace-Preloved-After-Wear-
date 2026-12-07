@@ -13,8 +13,8 @@
 
 @section('content')
 @php
-    $approvalLabels = ['pending' => 'Menunggu', 'approved' => 'Disetujui', 'rejected' => 'Ditolak'];
-    $statusLabels   = ['ready' => 'Tersedia', 'sold_out' => 'Habis'];
+    $approvalLabels = \App\Models\Product::APPROVAL_STATUSES;
+    $statusLabels   = \App\Models\Product::STATUSES;
 @endphp
 <div class="aw-container aw-panel">
     <header class="aw-panel__head">

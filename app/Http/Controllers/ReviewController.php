@@ -22,7 +22,7 @@ class ReviewController extends Controller
         abort_unless($user->isBuyer(), 403, 'Hanya pembeli yang dapat menulis ulasan.');
 
         // 2. Hanya produk yang sudah disetujui admin yang bisa diulas.
-        abort_unless($product->approval_status === 'approved', 404);
+        abort_unless($product->approval_status === Product::APPROVAL_APPROVED, 404);
 
         // 3. Validasi input. reviewer_id dan product_id TIDAK diambil dari form.
         $data = $request->validate([
