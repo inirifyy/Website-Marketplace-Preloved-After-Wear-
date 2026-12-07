@@ -19,7 +19,7 @@
 
 @section('content')
 @php
-    $statusLabels = ['pending' => 'Menunggu', 'approved' => 'Disetujui', 'rejected' => 'Ditolak'];
+    $statusLabels = \App\Models\ProductSubmission::STATUSES;
 @endphp
 <div class="aw-container aw-panel">
     <header class="aw-panel__head">
@@ -97,13 +97,13 @@
                                 <span class="aw-badge aw-badge--{{ $submission->submission_status }}">
                                     {{ $statusLabels[$submission->submission_status] ?? $submission->submission_status }}
                                 </span>
-                                @if ($submission->submission_status === 'rejected' && $submission->admin_note)
+                                @if ($submission->submission_status === \App\Models\ProductSubmission::STATUS_REJECTED && $submission->admin_note)
                                     <div class="aw-muted aw-table__comment">Alasan: {{ $submission->admin_note }}</div>
                                 @endif
                             </td>
                             <td>{{ $submission->created_at?->format('d/m/Y H:i') }}</td>
                             <td>
-                                @if ($submission->submission_status === 'pending')
+                                @if ($submission->submission_status === \App\Models\ProductSubmission::STATUS_PENDING)
                                     <form method="POST" action="{{ route('admin.submissions.approve', $submission) }}"
                                           onsubmit="return confirm('Setujui pengajuan ini dan tayangkan di katalog?')">
                                         @csrf

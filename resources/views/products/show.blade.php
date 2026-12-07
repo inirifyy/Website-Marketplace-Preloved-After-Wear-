@@ -11,7 +11,7 @@
   $wa = $sellerPhone
       ? 'https://wa.me/'.$sellerPhone.'?text='.urlencode('Halo, saya tertarik dengan '.$product->name.' di After Wear. Apakah barang ini masih tersedia?')
       : null;
-  $soldOut = $product->status === 'sold_out';
+  $soldOut = $product->status === \App\Models\Product::STATUS_SOLD_OUT;
 @endphp
 <div class="wrap">
   <p class="small mute" style="padding-top:16px">

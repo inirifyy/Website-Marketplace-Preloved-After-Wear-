@@ -71,16 +71,17 @@
     <div class="aw-field">
         <label for="status">Ketersediaan <span aria-hidden="true">*</span></label>
         <select class="aw-input" id="status" name="status" required>
-            <option value="ready" @selected($v('status', 'ready') === 'ready')>Tersedia</option>
-            <option value="sold_out" @selected($v('status', 'ready') === 'sold_out')>Habis</option>
+            @foreach (\App\Models\Product::STATUSES as $value => $label)
+                <option value="{{ $value }}" @selected($v('status', \App\Models\Product::STATUS_READY) === $value)>{{ $label }}</option>
+            @endforeach
         </select>
         @error('status') <p class="aw-field__error">{{ $message }}</p> @enderror
     </div>
     <div class="aw-field">
         <label for="approval_status">Persetujuan <span aria-hidden="true">*</span></label>
         <select class="aw-input" id="approval_status" name="approval_status" required>
-            @foreach (['pending' => 'Menunggu', 'approved' => 'Disetujui', 'rejected' => 'Ditolak'] as $value => $label)
-                <option value="{{ $value }}" @selected($v('approval_status', 'approved') === $value)>{{ $label }}</option>
+            @foreach (\App\Models\Product::APPROVAL_STATUSES as $value => $label)
+                <option value="{{ $value }}" @selected($v('approval_status', \App\Models\Product::APPROVAL_APPROVED) === $value)>{{ $label }}</option>
             @endforeach
         </select>
         <p class="aw-field__hint">Hanya produk berstatus "Disetujui" yang tampil di katalog publik.</p>

@@ -13,7 +13,7 @@
 
 @section('content')
 @php
-    $statusLabels = ['pending' => 'Menunggu', 'approved' => 'Disetujui', 'rejected' => 'Ditolak'];
+    $statusLabels = \App\Models\ProductSubmission::STATUSES;
 @endphp
 <div class="aw-container aw-panel">
     <header class="aw-panel__head">

@@ -15,11 +15,11 @@ class DashboardController extends Controller
         $sellerId = $request->user()->id;
 
         $stats = [
-            'pending'  => ProductSubmission::where('seller_id', $sellerId)->where('submission_status', 'pending')->count(),
-            'approved' => ProductSubmission::where('seller_id', $sellerId)->where('submission_status', 'approved')->count(),
-            'rejected' => ProductSubmission::where('seller_id', $sellerId)->where('submission_status', 'rejected')->count(),
-            'ready'    => Product::where('seller_id', $sellerId)->where('status', 'ready')->count(),
-            'sold_out' => Product::where('seller_id', $sellerId)->where('status', 'sold_out')->count(),
+            'pending'  => ProductSubmission::where('seller_id', $sellerId)->where('submission_status', ProductSubmission::STATUS_PENDING)->count(),
+            'approved' => ProductSubmission::where('seller_id', $sellerId)->where('submission_status', ProductSubmission::STATUS_APPROVED)->count(),
+            'rejected' => ProductSubmission::where('seller_id', $sellerId)->where('submission_status', ProductSubmission::STATUS_REJECTED)->count(),
+            'ready'    => Product::where('seller_id', $sellerId)->where('status', Product::STATUS_READY)->count(),
+            'sold_out' => Product::where('seller_id', $sellerId)->where('status', Product::STATUS_SOLD_OUT)->count(),
         ];
 
         // 10 pengajuan terbaru beserta status & catatan admin

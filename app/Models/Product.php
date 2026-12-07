@@ -11,6 +11,24 @@ use Illuminate\Support\Str;
 
 class Product extends Model
 {
+    public const STATUS_READY    = 'ready';
+    public const STATUS_SOLD_OUT = 'sold_out';
+
+    public const APPROVAL_PENDING  = 'pending';
+    public const APPROVAL_APPROVED = 'approved';
+    public const APPROVAL_REJECTED = 'rejected';
+
+    public const STATUSES = [
+        self::STATUS_READY    => 'Tersedia',
+        self::STATUS_SOLD_OUT => 'Habis',
+    ];
+
+    public const APPROVAL_STATUSES = [
+        self::APPROVAL_PENDING  => 'Menunggu',
+        self::APPROVAL_APPROVED => 'Disetujui',
+        self::APPROVAL_REJECTED => 'Ditolak',
+    ];
+
     protected $fillable = [
         'seller_id', 'category_id', 'name', 'slug', 'description', 'price',
         'item_condition', 'material', 'usage_duration', 'flaws', 'location',
@@ -46,12 +64,12 @@ class Product extends Model
     // ---------- Scope: dipakai katalog publik ----------
     public function scopeApproved(Builder $query): Builder
     {
-        return $query->where('approval_status', 'approved');
+        return $query->where('approval_status', self::APPROVAL_APPROVED);
     }
 
     public function scopeReady(Builder $query): Builder
     {
-        return $query->where('status', 'ready');
+        return $query->where('status', self::STATUS_READY);
     }
 
     // ---------- Helper untuk view ----------

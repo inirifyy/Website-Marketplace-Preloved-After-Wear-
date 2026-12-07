@@ -1,6 +1,6 @@
 @props(['product'])
 @php
-    $sold = $product->status === 'sold_out';
+    $sold = $product->status === \App\Models\Product::STATUS_SOLD_OUT;
     $cond = $product->item_condition;
     $ratingAvg = $product->reviews->avg('rating');
     $ratingCount = $product->reviews->count();

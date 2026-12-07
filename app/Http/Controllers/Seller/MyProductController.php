@@ -29,7 +29,7 @@ class MyProductController extends Controller
         abort_unless($product->seller_id === $request->user()->id, 403);
 
         $data = $request->validate([
-            'status' => ['required', Rule::in(['ready', 'sold_out'])],
+            'status' => ['required', Rule::in(array_keys(Product::STATUSES))],
         ]);
 
         $product->update($data);
